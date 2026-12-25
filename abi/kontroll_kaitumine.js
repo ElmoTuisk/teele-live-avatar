@@ -1,0 +1,10 @@
+// two minutes of idling, listening, thinking and speaking without a screen: looks for jumps, counts blinks.   deno run --allow-read abi/kontroll_kaitumine.js
+import {Kaitumine} from '../teele/kaitumine.js';
+const j=JSON.parse(Deno.readTextFileSync('heli/talv.json')),{tahed}=await import('../teele/heli.js');
+let T=0;const h={cues:[],text:[],ver:0,kuni:0,now:()=>T,get raagib(){return T<this.kuni&&T>this.kuni-j.char_start_times_ms.at(-1)/1000-.4;},vali:t=>.55+.35*Math.sin(t*14)};
+const k=new Kaitumine(h),dt=1/60,E=[['vaba',90],['sina',40],['motleb',3],['raagib',6],['kuulab',60],['sina',8],['motleb',2],['raagib',6],['kuulab',20]],D=180/Math.PI;let e=null,mx={},pil=0,b0=0,rng={},nan=0,t0=0;const osa={};
+for(const [o,s] of E){if(o==='raagib'){h.cues.length=0;tahed(j.chars,j.char_start_times_ms,j.char_durations_ms,T+.3,h.cues,h.text);h.ver++;h.kuni=T+.3+j.char_start_times_ms.at(-1)/1000+.1;}
+ for(let i=0;i<s/dt;i++){T+=dt;const r=k.samm(dt,o,false,[0,-6.9,.05],[0,-.153,-.324]),M=r.M,x={yaw:Math.atan2(M[3],M[0])*D,pitch:Math.atan2(M[7],M[8])*D,roll:Math.asin(-M[6])*D,silmX:(r.V.eyeLookOutLeft-r.V.eyeLookInLeft)*21,silmY:(r.V.eyeLookUpLeft-r.V.eyeLookDownLeft)*15,naer:r.V.mouthSmileLeft,kulm:r.V.browOuterUpLeft,loug:r.V.jawOpen};
+  if(Object.values(r.V).some(v=>!isFinite(v)))nan++;if(r.bl>.6&&b0<=.6)pil++;const g=Math.hypot(...k.pilk.v),a=osa[o]??=[0,0,0];a[1]++;if(g<3.4)a[0]++;if(k.pilk.t0!==t0){t0=k.pilk.t0;a[2]++;}b0=r.bl;for(const q in x){const g=rng[q]??=[9,-9];g[0]=Math.min(g[0],x[q]);g[1]=Math.max(g[1],x[q]);if(e){const v=Math.abs(x[q]-e[q])/dt;if(v>(mx[q]||0))mx[q]=v;}}e=x;}}
+const sek=E.reduce((a,b)=>a+b[1],0);console.log('blinks per minute',(pil/sek*60).toFixed(1),'broken numbers',nan);for(const q in rng)console.log(q.padEnd(6),'range',rng[q].map(v=>v.toFixed(2)).join(' .. '),' fastest per second',mx[q].toFixed(2));
+for(const q in osa)console.log(q.padEnd(7),'looking at you',(osa[q][0]/osa[q][1]*100).toFixed(0)+' %, jumps per second',(osa[q][2]/osa[q][1]/dt).toFixed(1));

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Teele</title>
+<meta name="description" content="Räägi Teelega. Ta kuulab ja vastab eesti keeles.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stiil.css">
+</head>
+<body>
+<canvas id="aken" aria-label="Teele, blond naine valges karvases kasukas, seisab õhtuse Tallinna taustal ja hoiab mikrofoni"></canvas>
+<p id="laeb">Teele tuleb akna juurde</p>
+
+<main id="koik" hidden>
+ <p id="tema" aria-hidden="true"></p>
+ <p id="temaKuuldav" class="peidus" aria-live="polite"></p>
+ <button id="mikk" type="button"><span>Räägi Teelega</span></button>
+ <p id="olek" role="status"></p>
+ <section id="jutt" aria-label="Vestlus Teelega">
+  <ol id="read" tabindex="0" aria-label="Mida te olete rääkinud" hidden></ol>
+  <form id="kirjuta" autocomplete="off">
+   <label for="tekst" class="peidus">Kirjuta Teelele</label>
+   <input id="tekst" type="text" maxlength="500" enterkeyhint="send" placeholder="Kirjuta Teelele">
+   <button type="submit">Saada</button>
+  </form>
+ </section>
+ <div id="valik">
+  <button type="button" data-klipp="tervitus">Kuula tervitust</button>
+  <button type="button" data-klipp="talv">Kuula ilmateadet</button>
+  <button type="button" id="uhendaNupp">Ühenda ElevenLabs</button>
+ </div>
+</main>
+
+<section id="uhendus" role="dialog" aria-modal="true" aria-labelledby="uhPealkiri" hidden>
+ <form id="uhVorm" autocomplete="off">
+  <h1 id="uhPealkiri">Ühenda ElevenLabs</h1>
+  <p>Teele hääl ja vastused tulevad sinu ElevenLabsi agendilt. Kõne kasutab sinu konto minuteid.</p>
+  <label for="agent">Agendi ID</label>
+  <input id="agent" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="agent_…" aria-describedby="agentAbi uhViga">
+  <small id="agentAbi">Leiad selle ElevenLabsis oma agendi lehelt.</small>
+  <label for="voti">API võti</label>
+  <div class="rida"><input id="voti" class="salajane" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" data-1p-ignore data-lpignore="true" aria-describedby="votiAbi uhViga"><button type="button" id="naita" aria-pressed="false">Näita</button></div>
+  <small id="votiAbi">Vajalik privaatse agendi jaoks. Võti jääb ainult selles arvutis töötava serveri mällu ja kaob, kui serveri sulged.</small>
+  <p id="uhViga" role="alert"></p>
+  <div class="nupud"><button type="submit" class="pea">Ühenda</button><button type="button" id="unusta" hidden>Unusta ühendus</button><button type="button" id="tagasi">Tagasi</button></div>
+  <p class="ilma">Kontot veel pole? <button type="button" id="harjuta">Proovi harjutusagendiga</button>. Ta kuulab sind, aga vastab alati ühega kahest valmis heliklipist.</p>
+ </form>
+</section>
+<script type="module" src="rakendus.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* Colours come from the picture itself: the sky above Tallinn (ink), the string lights (lamp), breath on cold glass (mist). */
+:root{--ink:#0b1428;--lamp:#ffc35a;--udu:#eef2f6;--foam:#23262d;font-family:Bahnschrift,"DIN Alternate","Barlow Semi Condensed","Roboto Condensed",system-ui,sans-serif;color:var(--udu);background:var(--ink)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+#aken{position:fixed;inset:0;width:100%;height:100%;display:block}
+#laeb{position:fixed;left:6vw;bottom:9vh;font-size:clamp(20px,2.4vw,40px)}
+.peidus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+
+/* her words: large, on her right side, one word at a time as she says them */
+#tema{position:fixed;left:calc(50% + 21vh);right:4vw;top:29%;transform:translateY(-50%);font-size:clamp(22px,min(3.2vw,5.7vh),72px);line-height:1.08;font-weight:600;font-stretch:88%;letter-spacing:-.005em;text-wrap:balance;text-shadow:0 0 .5em rgb(11 20 40/.75),0 .03em .1em rgb(11 20 40/.6);pointer-events:none}
+
+/* the microphone she is holding out is the button; its place is set from the picture.  The words stand under the channel mark, never on it */
+#mikk{position:fixed;left:calc(50% - 1.1vh);bottom:0;transform:translateX(-50%);width:22vh;height:45vh;border-radius:8vh 8vh 0 0;display:grid;place-items:end center;padding:0 0 2.4vh;font-size:clamp(17px,2.75vh,34px);line-height:1.08;font-weight:600;text-align:center}
+#mikk span{white-space:nowrap;padding:.42em .6em .46em;background:var(--lamp);color:var(--ink);border-radius:3px;box-shadow:0 2px 0 #a86f17}
+#mikk:hover span{background:#ffd384}#mikk:active span{transform:translateY(2px);box-shadow:none}
+#mikk[data-kone] span{background:var(--udu);box-shadow:0 2px 0 #7e8794}
+
+#olek{position:fixed;left:calc(50% + 17vh);bottom:3.4vh;font-size:clamp(15px,2.1vh,24px);padding:.3em .55em .34em;background:rgb(11 20 40/.78);border-radius:3px;max-width:calc(50vw - 17vh - 3vw)}
+#olek:empty{display:none}
+
+/* the chat: your words on the light side, hers on the dark side, the newest right above the text field */
+#jutt{position:fixed;left:4vw;bottom:3.4vh;width:min(27vw,calc(50vw - 19vh - 4vw),32em);display:grid;gap:.7em;font-size:clamp(15px,2.1vh,24px)}
+#kirjuta{display:grid;grid-template-columns:1fr auto;gap:.5em}
+#read{list-style:none;padding:0;max-height:46vh;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:.4em;scrollbar-width:thin;scrollbar-color:rgb(238 242 246/.6) transparent;line-height:1.28}
+#read[data-veel]{mask-image:linear-gradient(transparent,#000 2.4em)}
+#read li{flex:none;max-width:88%;padding:.4em .62em .46em;border-radius:3px;overflow-wrap:anywhere}
+#read .mina{align-self:flex-end;background:var(--udu);color:var(--ink);box-shadow:0 1px 4px rgb(11 20 40/.4)}
+#read .teele{align-self:flex-start;background:rgb(11 20 40/.82)}
+#kirjuta input,#uhVorm input{min-width:0;width:100%;padding:.5em .6em;background:rgb(11 20 40/.82);border:1px solid rgb(238 242 246/.55);border-radius:3px}
+#kirjuta input::placeholder,#uhVorm input::placeholder{color:rgb(238 242 246/.8)}
+#kirjuta button,#valik button,#uhVorm button{padding:.5em .75em;background:rgb(11 20 40/.82);border:1px solid rgb(238 242 246/.55);border-radius:3px}
+#kirjuta button:hover,#valik button:hover,#uhVorm button:hover{background:#1d2c4c}
+#valik{position:fixed;right:4vw;top:3.4vh;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.5em;font-size:clamp(14px,1.9vh,20px);max-width:calc(50vw - 30vh)}
+
+/* connection screen: the pane has misted over, the form stands on it in ink */
+#uhendus{position:fixed;inset:0;overflow:auto;color:var(--ink);display:grid;align-items:center;background:rgb(206 214 224/.68);animation:udune .7s ease-out}
+@keyframes udune{from{background:rgb(206 214 224/.55)}}
+#uhVorm{width:min(34em,92vw);margin:4vh 0 4vh max(4vw,12vw);display:grid;gap:.55em;font-size:clamp(16px,2.05vh,22px);line-height:1.35}
+#uhVorm h1{font-size:clamp(38px,7.4vh,86px);line-height:.98;font-weight:600;font-stretch:84%;margin-bottom:.12em;letter-spacing:-.012em}
+#uhVorm label{margin-top:.7em;font-weight:600}#uhVorm small{font-size:.86em}
+#uhVorm input{background:#fff;border:2px solid var(--ink);font-size:1.05em}#uhVorm input::placeholder{color:#5b6679}#uhVorm input[aria-invalid=true]{border-color:#a3161b}
+#uhVorm button{background:transparent;border:2px solid var(--ink)}#uhVorm button:hover{background:rgb(11 20 40/.12)}
+#uhVorm .pea{background:var(--ink);color:#fff;padding-inline:1.5em}#uhVorm .pea:hover{background:#22345a}#uhVorm .pea:disabled{opacity:.6;cursor:wait}
+#uhVorm :focus-visible{outline-color:var(--ink)}
+.rida{display:grid;grid-template-columns:1fr auto;gap:.5em}.nupud{display:flex;flex-wrap:wrap;gap:.6em;margin-top:.4em}
+.salajane{-webkit-text-security:disc}.salajane.nahtav{-webkit-text-security:none}
+#uhViga{color:#8c0f14;font-weight:600}#uhViga:empty{display:none}
+.ilma{margin-top:1em;padding-top:1em;border-top:2px solid rgb(11 20 40/.25)}#uhVorm .ilma button{border:0;padding:0;text-decoration:underline;text-underline-offset:.18em;font-weight:600}
+
+/* narrow windows: from the bottom up the text field, the talk button with what she is doing, and the chat; they push each other up and never overlap */
+@media (max-aspect-ratio:1/1){
+ #koik{position:fixed;left:4vw;right:4vw;bottom:2.6vh;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:end;font-size:15px}
+ #jutt{display:contents}
+ #read,#tema{grid-area:1/1/2/3}
+ #read{max-height:max(50px,calc(23vh - 104px));scrollbar-width:none;font-size:15px}
+ #tema{position:static;transform:none;width:fit-content;padding:.2em .4em .26em;background:rgb(11 20 40/.62);border-radius:3px;font-size:clamp(18px,min(5.2vw,2.9vh),40px)}#tema:empty,[data-jutt] #tema{display:none}
+ #mikk{grid-area:2/1/3/2;position:static;transform:none;height:auto;width:auto;padding:0;border-radius:3px;font-size:20px}
+ #olek{grid-area:2/2/3/3;position:static;max-width:none;width:fit-content;font-size:15px;line-height:1.2}
+ #kirjuta{grid-area:3/1/4/3;font-size:16px}
+ #valik{left:4vw;right:4vw;top:2vh;max-width:none;justify-content:flex-start;font-size:13px}#valik button{padding:.6em .55em}
+ #uhVorm{margin:4vh 4vw}
+}
+@media (prefers-reduced-motion:reduce){#mikk:active span{transform:none}}
+[data-naidis] #jutt,[data-naidis] #uhendaNupp{display:none}      /* demo without the server: only the ready-made clips */
